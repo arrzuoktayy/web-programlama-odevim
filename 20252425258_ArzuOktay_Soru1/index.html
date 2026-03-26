@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>ATM Uygulaması</title>
+</head>
+<body>
+
+<h2>ATM Sonuç:</h2>
+<p id="sonuc"></p>
+
+<script>
+let bakiye = 1000;
+
+let islem = prompt("İşlem seçin: 1-Bakiye, 2-Para Çekme, 3-Para Yatırma");
+
+switch (islem) {
+    case "1":
+        document.getElementById("sonuc").innerHTML = "Bakiyeniz: " + bakiye + " TL";
+        break;
+
+    case "2":
+        let cekilecek = Number(prompt("Çekilecek tutarı girin:"));
+
+        if (cekilecek > bakiye) {
+            document.getElementById("sonuc").innerHTML = "Yetersiz bakiye!";
+        } else {
+            bakiye -= cekilecek;
+            document.getElementById("sonuc").innerHTML = "Kalan bakiye: " + bakiye + " TL";
+        }
+        break;
+
+    case "3":
+        let yatirilacak = Number(prompt("Yatırılacak tutarı girin:"));
+
+        bakiye += yatirilacak;
+        document.getElementById("sonuc").innerHTML = "Yeni bakiye: " + bakiye + " TL";
+        break;
+
+    default:
+        document.getElementById("sonuc").innerHTML = "Geçersiz işlem kodu seçtiniz.";
+}
+</script>
+
+</body>
+</html>
