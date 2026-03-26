@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yaş Kontrol</title>
+</head>
+<body>
+<h2>Sonuç:</h2>
+<p id="sonuc"></p>
+<script>
+let girdi = prompt("Yaşınızı giriniz :");
+let sonuc = document.getElementById("sonuc");
+
+// Sayısal olmayan değer kontrolü
+if (girdi === null || girdi.trim() === "" || isNaN(girdi)) {
+    sonuc.innerHTML = "Lütfen sayısal bir değer giriniz!";
+} else {
+    let yas = Number(girdi);
+
+    // Aralık dışı sayı kontrolü
+    if (yas < 0 || yas > 100) {
+        sonuc.innerHTML = "Yanlış sayı seçimi, lütfen doğru yaş seçiniz!";
+    } else {
+        let ogrenciMi = confirm("Öğrenci misiniz?");
+        if (yas < 18 && ogrenciMi) {
+            sonuc.innerHTML = "Reşit değilsiniz, öğrenci.";
+        } else if (yas < 18) {
+            sonuc.innerHTML = "Reşit değilsiniz.";
+        } else if (yas >= 18 && ogrenciMi) {
+            sonuc.innerHTML = "Hoşgeldiniz öğrenci!";
+        } else {
+            sonuc.innerHTML = "Hoşgeldiniz!";
+        }
+    }
+}
+</script>
+</body>
+</html>
